@@ -1,0 +1,5 @@
+scratch/
+apiref/
+video/build/
+__pycache__/
+.env
