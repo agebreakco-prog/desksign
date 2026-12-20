@@ -1,0 +1,19 @@
+{
+ "id": "do-you-want-an-interpreter-at-your-next-visit",
+ "pack": "Clinic desk",
+ "text": "Do you want an interpreter at your next visit?",
+ "clip": "pack/do-you-want-an-interpreter-at-your-next-visit.mp4",
+ "avatar": "v2-subject-2",
+ "slg_model": "slg.2.md",
+ "duration": 2.95,
+ "readback": "Do you want an interpreter at your next visit?",
+ "readback_model": "iris.5.gaze",
+ "readback_segments": [
+  {
+   "start": 0.3,
+   "end": 2.8,
+   "text": "Do you want an interpreter at your next visit?"
+  }
+ ],
+ "confidence": 0.9922525006774636
+}

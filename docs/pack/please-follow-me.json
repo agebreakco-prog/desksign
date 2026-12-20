@@ -1,0 +1,19 @@
+{
+ "id": "please-follow-me",
+ "pack": "General",
+ "text": "Please follow me.",
+ "clip": "pack/please-follow-me.mp4",
+ "avatar": "v2-subject-2",
+ "slg_model": "slg.2.md",
+ "duration": 1.325,
+ "readback": "Please follow me.",
+ "readback_model": "iris.5.gaze",
+ "readback_segments": [
+  {
+   "start": 0.3,
+   "end": 1.2,
+   "text": "Please follow me."
+  }
+ ],
+ "confidence": 0.9584445921045992
+}

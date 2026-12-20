@@ -1,0 +1,24 @@
+{
+ "id": "sorry-i-did-not-understand-can-you-sign-it-again",
+ "pack": "General",
+ "text": "Sorry, I did not understand. Can you sign it again, slower?",
+ "clip": "pack/sorry-i-did-not-understand-can-you-sign-it-again.mp4",
+ "avatar": "v2-subject-2",
+ "slg_model": "slg.2.md",
+ "duration": 3.575,
+ "readback": "I don't understand. Can you say that again more slowly?",
+ "readback_model": "iris.5.gaze",
+ "readback_segments": [
+  {
+   "start": 0.3,
+   "end": 1.333,
+   "text": "I don't understand."
+  },
+  {
+   "start": 1.5,
+   "end": 3.467,
+   "text": "Can you say that again more slowly?"
+  }
+ ],
+ "confidence": 0.8525831930618505
+}

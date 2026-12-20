@@ -1,0 +1,19 @@
+{
+ "id": "please-fill-out-this-form",
+ "pack": "Clinic desk",
+ "text": "Please fill out this form.",
+ "clip": "pack/please-fill-out-this-form.mp4",
+ "avatar": "v2-subject-2",
+ "slg_model": "slg.2.md",
+ "duration": 1.75,
+ "readback": "Please fill out this form.",
+ "readback_model": "iris.5.gaze",
+ "readback_segments": [
+  {
+   "start": 0.3,
+   "end": 1.6,
+   "text": "Please fill out this form."
+  }
+ ],
+ "confidence": 0.9838198792958416
+}

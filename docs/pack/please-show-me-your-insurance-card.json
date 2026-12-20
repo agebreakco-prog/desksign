@@ -1,0 +1,19 @@
+{
+ "id": "please-show-me-your-insurance-card",
+ "pack": "Clinic desk",
+ "text": "Please show me your insurance card.",
+ "clip": "pack/please-show-me-your-insurance-card.mp4",
+ "avatar": "v2-subject-2",
+ "slg_model": "slg.2.md",
+ "duration": 2.3,
+ "readback": "Please show me your insurance card.",
+ "readback_model": "iris.5.gaze",
+ "readback_segments": [
+  {
+   "start": 0.3,
+   "end": 2.133,
+   "text": "Please show me your insurance card."
+  }
+ ],
+ "confidence": 0.9983809928478888
+}

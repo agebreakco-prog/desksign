@@ -1,0 +1,24 @@
+{
+ "id": "hello-how-can-i-help-you-today",
+ "pack": "General",
+ "text": "Hello. How can I help you today?",
+ "clip": "pack/hello-how-can-i-help-you-today.mp4",
+ "avatar": "v2-subject-2",
+ "slg_model": "slg.2.md",
+ "duration": 2.2,
+ "readback": "Hey! How can I help you today?",
+ "readback_model": "iris.5.gaze",
+ "readback_segments": [
+  {
+   "start": 0.3,
+   "end": 0.667,
+   "text": "Hey!"
+  },
+  {
+   "start": 0.833,
+   "end": 2.133,
+   "text": "How can I help you today?"
+  }
+ ],
+ "confidence": 0.6240120076230353
+}

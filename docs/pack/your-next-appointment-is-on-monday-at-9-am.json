@@ -1,0 +1,19 @@
+{
+ "id": "your-next-appointment-is-on-monday-at-9-am",
+ "pack": "Clinic desk",
+ "text": "Your next appointment is on Monday at 9 AM.",
+ "clip": "pack/your-next-appointment-is-on-monday-at-9-am.mp4",
+ "avatar": "v2-subject-2",
+ "slg_model": "slg.2.md",
+ "duration": 2.625,
+ "readback": "Your next appointment is on Monday at 9 o'clock.",
+ "readback_model": "iris.5.gaze",
+ "readback_segments": [
+  {
+   "start": 0.3,
+   "end": 2.533,
+   "text": "Your next appointment is on Monday at 9 o'clock."
+  }
+ ],
+ "confidence": 0.985099845806595
+}

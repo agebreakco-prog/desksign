@@ -1,0 +1,19 @@
+{
+ "id": "your-prescription-is-ready",
+ "pack": "Pharmacy",
+ "text": "Your prescription is ready.",
+ "clip": "pack/your-prescription-is-ready.mp4",
+ "avatar": "v2-subject-2",
+ "slg_model": "slg.2.md",
+ "duration": 2.95,
+ "readback": "What is your purpose?",
+ "readback_model": "iris.5.gaze",
+ "readback_segments": [
+  {
+   "start": 0.3,
+   "end": 1.733,
+   "text": "What is your purpose?"
+  }
+ ],
+ "confidence": 0.32616809185693507
+}

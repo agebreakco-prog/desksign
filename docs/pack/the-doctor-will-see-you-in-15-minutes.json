@@ -1,0 +1,19 @@
+{
+ "id": "the-doctor-will-see-you-in-15-minutes",
+ "pack": "Clinic desk",
+ "text": "The doctor will see you in 15 minutes.",
+ "clip": "pack/the-doctor-will-see-you-in-15-minutes.mp4",
+ "avatar": "v2-subject-2",
+ "slg_model": "slg.2.md",
+ "duration": 2.2,
+ "readback": "The doctor will see you in 15 minutes.",
+ "readback_model": "iris.5.gaze",
+ "readback_segments": [
+  {
+   "start": 0.3,
+   "end": 2.133,
+   "text": "The doctor will see you in 15 minutes."
+  }
+ ],
+ "confidence": 0.9921516401622806
+}

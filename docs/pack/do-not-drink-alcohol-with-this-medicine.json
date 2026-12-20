@@ -1,0 +1,19 @@
+{
+ "id": "do-not-drink-alcohol-with-this-medicine",
+ "pack": "Pharmacy",
+ "text": "Do not drink alcohol with this medicine.",
+ "clip": "pack/do-not-drink-alcohol-with-this-medicine.mp4",
+ "avatar": "v2-subject-2",
+ "slg_model": "slg.2.md",
+ "duration": 2.175,
+ "readback": "Don't drink alcohol with this medicine.",
+ "readback_model": "iris.5.gaze",
+ "readback_segments": [
+  {
+   "start": 0.3,
+   "end": 2.133,
+   "text": "Don't drink alcohol with this medicine."
+  }
+ ],
+ "confidence": 0.9487316988357132
+}

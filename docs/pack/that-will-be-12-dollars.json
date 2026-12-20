@@ -1,0 +1,19 @@
+{
+ "id": "that-will-be-12-dollars",
+ "pack": "Pharmacy",
+ "text": "That will be 12 dollars.",
+ "clip": "pack/that-will-be-12-dollars.mp4",
+ "avatar": "v2-subject-2",
+ "slg_model": "slg.2.md",
+ "duration": 1.45,
+ "readback": "That'll be two dollars.",
+ "readback_model": "iris.5.gaze",
+ "readback_segments": [
+  {
+   "start": 0.3,
+   "end": 1.333,
+   "text": "That'll be two dollars."
+  }
+ ],
+ "confidence": 0.9792205476099
+}

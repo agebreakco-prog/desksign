@@ -1,0 +1,19 @@
+{
+ "id": "the-restroom-is-on-the-second-floor",
+ "pack": "General",
+ "text": "The restroom is on the second floor.",
+ "clip": "pack/the-restroom-is-on-the-second-floor.mp4",
+ "avatar": "v2-subject-2",
+ "slg_model": "slg.2.md",
+ "duration": 2.05,
+ "readback": "The bathroom is on the second floor.",
+ "readback_model": "iris.5.gaze",
+ "readback_segments": [
+  {
+   "start": 0.3,
+   "end": 2.0,
+   "text": "The bathroom is on the second floor."
+  }
+ ],
+ "confidence": 0.944451523689561
+}

@@ -1,0 +1,164 @@
+[
+ {
+  "id": "hello-how-can-i-help-you-today",
+  "pack": "General",
+  "text": "Hello. How can I help you today?",
+  "clip": "pack/hello-how-can-i-help-you-today.mp4",
+  "duration": 2.2,
+  "readback": "Hey! How can I help you today?",
+  "confidence": 0.6240120076230353
+ },
+ {
+  "id": "please-wait-here-i-will-be-right-back",
+  "pack": "General",
+  "text": "Please wait here. I will be right back.",
+  "clip": "pack/please-wait-here-i-will-be-right-back.mp4",
+  "duration": 2.475,
+  "readback": "Please wait here. I'll be right back.",
+  "confidence": 0.9438752309652492
+ },
+ {
+  "id": "sorry-i-did-not-understand-can-you-sign-it-again",
+  "pack": "General",
+  "text": "Sorry, I did not understand. Can you sign it again, slower?",
+  "clip": "pack/sorry-i-did-not-understand-can-you-sign-it-again.mp4",
+  "duration": 3.575,
+  "readback": "I don't understand. Can you say that again more slowly?",
+  "confidence": 0.8525831930618505
+ },
+ {
+  "id": "please-follow-me",
+  "pack": "General",
+  "text": "Please follow me.",
+  "clip": "pack/please-follow-me.mp4",
+  "duration": 1.325,
+  "readback": "Please follow me.",
+  "confidence": 0.9584445921045992
+ },
+ {
+  "id": "the-restroom-is-on-the-second-floor",
+  "pack": "General",
+  "text": "The restroom is on the second floor.",
+  "clip": "pack/the-restroom-is-on-the-second-floor.mp4",
+  "duration": 2.05,
+  "readback": "The bathroom is on the second floor.",
+  "confidence": 0.944451523689561
+ },
+ {
+  "id": "thank-you-have-a-good-day",
+  "pack": "General",
+  "text": "Thank you. Have a good day.",
+  "clip": "pack/thank-you-have-a-good-day.mp4",
+  "duration": 1.8,
+  "readback": "Thank you, and have a good day!",
+  "confidence": 0.8690410809100342
+ },
+ {
+  "id": "your-prescription-is-ready",
+  "pack": "Pharmacy",
+  "text": "Your prescription is ready.",
+  "clip": "pack/your-prescription-is-ready.mp4",
+  "duration": 2.95,
+  "readback": "What is your purpose?",
+  "confidence": 0.32616809185693507
+ },
+ {
+  "id": "take-one-pill-two-times-a-day-with-food",
+  "pack": "Pharmacy",
+  "text": "Take one pill two times a day with food.",
+  "clip": "pack/take-one-pill-two-times-a-day-with-food.mp4",
+  "duration": 3.2,
+  "readback": "Take one or two times a day with food.",
+  "confidence": 0.9807446854765626
+ },
+ {
+  "id": "do-not-drink-alcohol-with-this-medicine",
+  "pack": "Pharmacy",
+  "text": "Do not drink alcohol with this medicine.",
+  "clip": "pack/do-not-drink-alcohol-with-this-medicine.mp4",
+  "duration": 2.175,
+  "readback": "Don't drink alcohol with this medicine.",
+  "confidence": 0.9487316988357132
+ },
+ {
+  "id": "please-wait-about-10-minutes",
+  "pack": "Pharmacy",
+  "text": "Please wait about 10 minutes.",
+  "clip": "pack/please-wait-about-10-minutes.mp4",
+  "duration": 1.975,
+  "readback": "Please wait about ten minutes.",
+  "confidence": 0.9996147570919144
+ },
+ {
+  "id": "that-will-be-12-dollars",
+  "pack": "Pharmacy",
+  "text": "That will be 12 dollars.",
+  "clip": "pack/that-will-be-12-dollars.mp4",
+  "duration": 1.45,
+  "readback": "That'll be two dollars.",
+  "confidence": 0.9792205476099
+ },
+ {
+  "id": "do-you-have-any-allergies",
+  "pack": "Pharmacy",
+  "text": "Do you have any allergies?",
+  "clip": "pack/do-you-have-any-allergies.mp4",
+  "duration": 1.5,
+  "readback": "Do you have any success?",
+  "confidence": 0.9826493901847178
+ },
+ {
+  "id": "please-show-me-your-insurance-card",
+  "pack": "Clinic desk",
+  "text": "Please show me your insurance card.",
+  "clip": "pack/please-show-me-your-insurance-card.mp4",
+  "duration": 2.3,
+  "readback": "Please show me your insurance card.",
+  "confidence": 0.9983809928478888
+ },
+ {
+  "id": "please-fill-out-this-form",
+  "pack": "Clinic desk",
+  "text": "Please fill out this form.",
+  "clip": "pack/please-fill-out-this-form.mp4",
+  "duration": 1.75,
+  "readback": "Please fill out this form.",
+  "confidence": 0.9838198792958416
+ },
+ {
+  "id": "the-doctor-will-see-you-in-15-minutes",
+  "pack": "Clinic desk",
+  "text": "The doctor will see you in 15 minutes.",
+  "clip": "pack/the-doctor-will-see-you-in-15-minutes.mp4",
+  "duration": 2.2,
+  "readback": "The doctor will see you in 15 minutes.",
+  "confidence": 0.9921516401622806
+ },
+ {
+  "id": "your-next-appointment-is-on-monday-at-9-am",
+  "pack": "Clinic desk",
+  "text": "Your next appointment is on Monday at 9 AM.",
+  "clip": "pack/your-next-appointment-is-on-monday-at-9-am.mp4",
+  "duration": 2.625,
+  "readback": "Your next appointment is on Monday at 9 o'clock.",
+  "confidence": 0.985099845806595
+ },
+ {
+  "id": "do-you-want-an-interpreter-at-your-next-visit",
+  "pack": "Clinic desk",
+  "text": "Do you want an interpreter at your next visit?",
+  "clip": "pack/do-you-want-an-interpreter-at-your-next-visit.mp4",
+  "duration": 2.95,
+  "readback": "Do you want an interpreter at your next visit?",
+  "confidence": 0.9922525006774636
+ },
+ {
+  "id": "do-not-eat-anything-after-midnight-before-the-te",
+  "pack": "Clinic desk",
+  "text": "Do not eat anything after midnight before the test.",
+  "clip": "pack/do-not-eat-anything-after-midnight-before-the-te.mp4",
+  "duration": 3.375,
+  "readback": "Don't eat anything after midnight before the test.",
+  "confidence": 0.998371949180246
+ }
+]

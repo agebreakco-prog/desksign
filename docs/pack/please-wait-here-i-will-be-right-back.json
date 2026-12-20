@@ -1,0 +1,24 @@
+{
+ "id": "please-wait-here-i-will-be-right-back",
+ "pack": "General",
+ "text": "Please wait here. I will be right back.",
+ "clip": "pack/please-wait-here-i-will-be-right-back.mp4",
+ "avatar": "v2-subject-2",
+ "slg_model": "slg.2.md",
+ "duration": 2.475,
+ "readback": "Please wait here. I'll be right back.",
+ "readback_model": "iris.5.gaze",
+ "readback_segments": [
+  {
+   "start": 0.3,
+   "end": 1.333,
+   "text": "Please wait here."
+  },
+  {
+   "start": 1.5,
+   "end": 2.4,
+   "text": "I'll be right back."
+  }
+ ],
+ "confidence": 0.9438752309652492
+}

@@ -1,0 +1,19 @@
+{
+ "id": "thank-you-have-a-good-day",
+ "pack": "General",
+ "text": "Thank you. Have a good day.",
+ "clip": "pack/thank-you-have-a-good-day.mp4",
+ "avatar": "v2-subject-2",
+ "slg_model": "slg.2.md",
+ "duration": 1.8,
+ "readback": "Thank you, and have a good day!",
+ "readback_model": "iris.5.gaze",
+ "readback_segments": [
+  {
+   "start": 0.3,
+   "end": 1.733,
+   "text": "Thank you, and have a good day!"
+  }
+ ],
+ "confidence": 0.8690410809100342
+}

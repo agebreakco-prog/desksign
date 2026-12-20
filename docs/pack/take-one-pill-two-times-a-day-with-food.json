@@ -1,0 +1,19 @@
+{
+ "id": "take-one-pill-two-times-a-day-with-food",
+ "pack": "Pharmacy",
+ "text": "Take one pill two times a day with food.",
+ "clip": "pack/take-one-pill-two-times-a-day-with-food.mp4",
+ "avatar": "v2-subject-2",
+ "slg_model": "slg.2.md",
+ "duration": 3.2,
+ "readback": "Take one or two times a day with food.",
+ "readback_model": "iris.5.gaze",
+ "readback_segments": [
+  {
+   "start": 0.3,
+   "end": 3.067,
+   "text": "Take one or two times a day with food."
+  }
+ ],
+ "confidence": 0.9807446854765626
+}

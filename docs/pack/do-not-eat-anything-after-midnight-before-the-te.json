@@ -1,0 +1,19 @@
+{
+ "id": "do-not-eat-anything-after-midnight-before-the-te",
+ "pack": "Clinic desk",
+ "text": "Do not eat anything after midnight before the test.",
+ "clip": "pack/do-not-eat-anything-after-midnight-before-the-te.mp4",
+ "avatar": "v2-subject-2",
+ "slg_model": "slg.2.md",
+ "duration": 3.375,
+ "readback": "Don't eat anything after midnight before the test.",
+ "readback_model": "iris.5.gaze",
+ "readback_segments": [
+  {
+   "start": 0.3,
+   "end": 3.333,
+   "text": "Don't eat anything after midnight before the test."
+  }
+ ],
+ "confidence": 0.998371949180246
+}

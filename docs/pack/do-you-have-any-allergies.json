@@ -1,0 +1,19 @@
+{
+ "id": "do-you-have-any-allergies",
+ "pack": "Pharmacy",
+ "text": "Do you have any allergies?",
+ "clip": "pack/do-you-have-any-allergies.mp4",
+ "avatar": "v2-subject-2",
+ "slg_model": "slg.2.md",
+ "duration": 1.5,
+ "readback": "Do you have any success?",
+ "readback_model": "iris.5.gaze",
+ "readback_segments": [
+  {
+   "start": 0.3,
+   "end": 1.333,
+   "text": "Do you have any success?"
+  }
+ ],
+ "confidence": 0.9826493901847178
+}

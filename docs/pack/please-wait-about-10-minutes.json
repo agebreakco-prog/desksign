@@ -1,0 +1,19 @@
+{
+ "id": "please-wait-about-10-minutes",
+ "pack": "Pharmacy",
+ "text": "Please wait about 10 minutes.",
+ "clip": "pack/please-wait-about-10-minutes.mp4",
+ "avatar": "v2-subject-2",
+ "slg_model": "slg.2.md",
+ "duration": 1.975,
+ "readback": "Please wait about ten minutes.",
+ "readback_model": "iris.5.gaze",
+ "readback_segments": [
+  {
+   "start": 0.3,
+   "end": 1.867,
+   "text": "Please wait about ten minutes."
+  }
+ ],
+ "confidence": 0.9996147570919144
+}
