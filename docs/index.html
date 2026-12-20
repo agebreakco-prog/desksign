@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeskSign - a walk-in ASL desk in one browser tab</title>
+<meta name="description" content="Two-way ASL and English at any front desk: live sign recognition with IRIS 5, a signing avatar for staff replies, and a read-back check for critical instructions.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/app.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="brand">
+    <img src="assets/icon.svg" alt="" width="36" height="36">
+    <div>
+      <h1>DeskSign</h1>
+      <p class="tag">A walk-in ASL desk in one browser tab</p>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" id="tab-live" aria-controls="view-live" aria-selected="true">Live desk</button>
+    <button role="tab" id="tab-board" aria-controls="view-board" aria-selected="false">Phrase board</button>
+    <button role="tab" id="tab-msg" aria-controls="view-msg" aria-selected="false">Video messages</button>
+    <button role="tab" id="tab-about" aria-controls="view-about" aria-selected="false">How it works</button>
+  </nav>
+  <div class="top-right">
+    <span id="keyPill" class="pill" title="Which API key this page uses">Demo key</span>
+    <button id="btnSettings" class="ghost" aria-haspopup="dialog">Settings</button>
+  </div>
+</header>
+
+<main id="main">
+<!-- LIVE DESK -->
+<section id="view-live" role="tabpanel" aria-labelledby="tab-live" class="view">
+  <div class="desk" id="desk">
+    <article class="panel visitor" aria-labelledby="hVisitor">
+      <header class="panel-head">
+        <h2 id="hVisitor">Visitor <span class="sub">signs in ASL</span></h2>
+        <span id="signState" class="state" aria-live="polite">Not connected</span>
+      </header>
+      <div class="stage">
+        <video id="camVideo" playsinline muted autoplay aria-label="Visitor camera"></video>
+        <div class="stage-empty" id="camEmpty">
+          <p>Point the camera at the visitor.</p>
+          <p class="small">No signer nearby? Pick <b>Demo signer clip</b> below to test the whole pipeline.</p>
+        </div>
+        <div class="captions" id="visitorCaption" aria-live="polite" aria-atomic="false"></div>
+      </div>
+      <div class="controls">
+        <label>Camera source
+          <select id="srcSelect">
+            <option value="demo">Demo signer clip</option>
+            <option value="camera">This device's camera</option>
+          </select>
+        </label>
+        <button id="btnStart" class="primary">Open desk</button>
+        <button id="btnStop" class="ghost" disabled>Close desk</button>
+        <button id="btnHold" class="ghost" disabled title="Manual mode: hold while the visitor signs (Space)">Hold to sign</button>
+      </div>
+      <p class="hint small">Signing starts and stops captions automatically (Sign Activity Detection). Grey words are still settling; black words are locked.</p>
+    </article>
+
+    <article class="panel staff" aria-labelledby="hStaff" id="staffPanel">
+      <header class="panel-head">
+        <h2 id="hStaff">Staff <span class="sub">speaks or types</span></h2>
+        <button id="btnFlip" class="ghost small" aria-pressed="false" title="Turn the avatar and text card upside down so a visitor across a flat tablet can read them">Face-to-face</button>
+      </header>
+      <div class="stage avatar-stage">
+        <video id="avatarVideo" playsinline autoplay muted aria-label="Signing avatar"></video>
+        <div class="stage-empty" id="avatarEmpty"><p>The signing avatar appears here.</p></div>
+      </div>
+      <div class="under">
+        <div class="avatar-cap" id="avatarCaption" aria-live="polite"></div>
+        <div id="textCard" class="text-card" hidden aria-live="assertive"></div>
+      </div>
+      <form id="sayForm" class="say" autocomplete="off">
+        <label for="sayInput" class="sr">Message to sign</label>
+        <input id="sayInput" placeholder="Type a reply, press Enter to sign it" maxlength="600">
+        <button class="primary" type="submit">Sign it</button>
+      </form>
+      <div class="row wrap">
+        <label class="switch"><input type="checkbox" id="optAutoSpeech" checked> Sign my speech automatically</label>
+        <label class="switch"><input type="checkbox" id="optCheck"> Read-back check before signing typed text</label>
+        <label class="switch"><input type="checkbox" id="optVoice"> Speak visitor's words aloud</label>
+      </div>
+      <div class="quick">
+        <div class="row">
+          <span class="small strong">Quick phrases</span>
+          <select id="quickPack" aria-label="Phrase pack"></select>
+        </div>
+        <div id="quickList" class="chips"></div>
+      </div>
+    </article>
+  </div>
+
+  <section class="panel transcript" aria-labelledby="hTr">
+    <header class="panel-head">
+      <h2 id="hTr">Conversation</h2>
+      <div class="row">
+        <span id="usage" class="small muted" title="From the API's usage.update events">0 s billed</span>
+        <button id="btnDownload" class="ghost small">Download transcript</button>
+        <button id="btnClear" class="ghost small">Clear</button>
+      </div>
+    </header>
+    <ol id="log" class="log" aria-live="polite"></ol>
+    <p class="small muted" id="logEmpty">Nothing yet. Open the desk to start. Each recognized phrase gets "Right" and "Wrong" buttons so the visitor can confirm or correct it (sent to Sign-Speak as feedback).</p>
+  </section>
+</section>
+
+<!-- PHRASE BOARD -->
+<section id="view-board" role="tabpanel" aria-labelledby="tab-board" class="view" hidden>
+  <div class="board-intro">
+    <h2>Phrase board</h2>
+    <p>Ready-made signing clips for common counter phrases. Every clip was <b>read back</b>: the avatar's own video was run through IRIS 5 Gaze, and DeskSign compared what came back with what staff meant. If a number, a "not" or a key word was lost, the clip gets a warning and the words are shown on a large text card too.</p>
+  </div>
+  <div class="board">
+    <div class="board-list">
+      <div class="seg" role="radiogroup" aria-label="Phrase pack" id="packTabs"></div>
+      <ul id="boardList" class="cards"></ul>
+    </div>
+    <aside class="panel player" aria-labelledby="hPlayer">
+      <h3 id="hPlayer">Preview</h3>
+      <div class="stage avatar-stage">
+        <video id="boardVideo" playsinline controls muted aria-label="Phrase clip"></video>
+      </div>
+      <div id="boardCard" class="text-card" hidden></div>
+      <div id="boardReport" class="report" aria-live="polite"><p class="muted">Pick a phrase.</p></div>
+      <hr>
+      <h3>Check a new phrase</h3>
+      <form id="newPhrase" class="say">
+        <label for="newPhraseInput" class="sr">New phrase</label>
+        <input id="newPhraseInput" placeholder="e.g. Take 2 tablets at 8 AM. Do not drive." maxlength="400">
+        <button class="primary" type="submit">Make + check</button>
+      </form>
+      <p class="small muted">Makes an avatar clip, reads it back with IRIS 5, and shows the result here (uses about 0.1 credit). Mark names with *stars* to make them required.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- VIDEO MESSAGES -->
+<section id="view-msg" role="tabpanel" aria-labelledby="tab-msg" class="view" hidden>
+  <div class="msg-grid">
+    <article class="panel" aria-labelledby="hIn">
+      <h2 id="hIn">1. Signed message in</h2>
+      <p class="small">A visitor records a question at home or at the counter. DeskSign turns it into captions and English text.</p>
+      <div class="stage">
+        <video id="inVideo" playsinline controls muted aria-label="Signed message"></video>
+        <div class="stage-empty" id="inEmpty"><p>Upload, record, or use the sample.</p></div>
+      </div>
+      <div class="controls">
+        <label class="filebtn ghost">Upload video<input type="file" id="inFile" accept="video/*"></label>
+        <button id="btnRec" class="ghost">Record (max 30 s)</button>
+        <button id="btnSample" class="ghost">Use sample</button>
+        <button id="btnTranslate" class="primary" disabled>Translate</button>
+      </div>
+      <div id="inResult" class="report" aria-live="polite"></div>
+    </article>
+    <article class="panel" aria-labelledby="hOut">
+      <h2 id="hOut">2. Reply in ASL</h2>
+      <p class="small">Type the answer. DeskSign makes a signing video with captions, checks it by reading it back, and lets you download it to send.</p>
+      <form id="replyForm" class="stack">
+        <label for="replyText" class="sr">Reply text</label>
+        <textarea id="replyText" rows="3" maxlength="1500" placeholder="Yes. Take 1 tablet with breakfast. Do not take it on an empty stomach."></textarea>
+        <button class="primary" type="submit">Make signed reply</button>
+      </form>
+      <div class="stage avatar-stage">
+        <video id="outVideo" playsinline controls muted aria-label="Signed reply"></video>
+        <div class="stage-empty" id="outEmpty"><p>The signed reply appears here.</p></div>
+      </div>
+      <div id="outCard" class="text-card" hidden></div>
+      <div id="outResult" class="report" aria-live="polite"></div>
+    </article>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="view-about" role="tabpanel" aria-labelledby="tab-about" class="view prose" hidden>
+  <h2>Why DeskSign</h2>
+  <p><a href="video/desksign-demo.mp4">Watch the 1:47 demo video</a> (narrated in English and signed in ASL, both by the Sign-Speak API).</p>
+  <p>Most counters are not ready for a Deaf visitor. Booking an interpreter takes days, video remote interpreting needs a contract and a setup, and passing notes is slow and unfair: for many Deaf people English is a second language, and a note about a dose or a price can be misread. DeskSign is a page you open on any laptop or tablet at the desk. Nothing to install, no account for the visitor.</p>
+  <h3>What it does</h3>
+  <ol>
+    <li><b>Live desk.</b> One WebRTC call to the Sign-Speak API carries three things at once: the visitor's camera is captioned by IRIS 5 (continuous recognition with Sign Activity Detection, so no buttons), staff speech is transcribed, and every staff reply is signed back by an avatar. The visitor sees their own captions and can mark each phrase right or wrong; corrections go to Sign-Speak's feedback endpoint.</li>
+    <li><b>Read-back check.</b> Before a critical instruction is signed (a dose, a time, a price, a "do not"), DeskSign renders the avatar clip, runs that clip back through IRIS 5 Gaze, and compares the meaning. Lost numbers or negations are flagged as risky, and the key words are pinned on a large text card next to the avatar. A disagreement does not prove the avatar was wrong, only that one of two models was unsure. That is exactly when a second channel helps.</li>
+    <li><b>Phrase board.</b> Pre-checked clips for pharmacies, clinic desks and general counters, so common replies start instantly and cost nothing.</li>
+    <li><b>Video messages.</b> A signed question recorded at home becomes captions and text; the reply goes back as a signing video with captions that can be downloaded and sent.</li>
+  </ol>
+  <h3>Accessibility choices</h3>
+  <ul>
+    <li>Nothing depends on sound: state changes are shown as text and colour, never only as a beep.</li>
+    <li>Big captions, a large-text mode and a high-contrast mode; respects reduced motion.</li>
+    <li>Face-to-face mode turns the avatar and the text card upside down, so a tablet can lie flat on the counter between staff and visitor.</li>
+    <li>Keyboard: <kbd>Enter</kbd> signs the typed reply, hold <kbd>Space</kbd> outside a text field for manual sign capture, <kbd>1</kbd>-<kbd>4</kbd> switch sections.</li>
+  </ul>
+  <h3>Privacy</h3>
+  <p>DeskSign has no server. Video and audio go straight from the browser to the Sign-Speak API and nowhere else. The transcript lives only in this tab until you download or clear it. Your own API key, if you add one, is kept in session storage and is gone when the tab closes.</p>
+  <h3>Costs (Sign-Speak list rates)</h3>
+  <p>Live recognition with IRIS 5 View is $0.40 a minute of signing (Glance $0.25), avatar signing $0.60 a minute, speech to text $0.01 a minute. A 5-minute pharmacy visit with about 2 minutes of signing each way is roughly $2. The meter under the conversation shows billed seconds as the API reports them.</p>
+  <h3>Built with</h3>
+  <p>Plain HTML, CSS and JavaScript (no framework, no build step), the Sign-Speak v1 REST and real-time APIs (IRIS 5 View, Glance and Gaze, SLG avatar, ASR, TTS, feedback). Source and tests: <a href="https://github.com/agebreakco-prog/desksign">github.com/agebreakco-prog/desksign</a>. Built for the IRIS 5 Hackathon, December 2026, with AI coding assistance (see the README).</p>
+</section>
+</main>
+
+<dialog id="settings" aria-labelledby="hSet">
+  <form method="dialog" class="stack">
+    <h2 id="hSet">Settings</h2>
+    <fieldset>
+      <legend>API key</legend>
+      <label class="switch"><input type="radio" name="keymode" value="demo" checked> Demo key (shared, capped budget for judges)</label>
+      <label class="switch"><input type="radio" name="keymode" value="own"> My own key</label>
+      <input id="ownKey" type="password" placeholder="s8k_pk_... (publishable key recommended)" autocomplete="off" spellcheck="false">
+      <p class="small muted">Kept in session storage only. Prefer a publishable key with a credit budget; never paste a secret key on a shared computer.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Models</legend>
+      <label>Live recognition <select id="setLive"><option value="iris.5.view">IRIS 5 View (default, more accurate)</option><option value="iris.5.glance">IRIS 5 Glance (faster, cheaper)</option></select></label>
+      <label>Messages and read-back <select id="setBatch"><option value="iris.5.gaze">IRIS 5 Gaze (most accurate)</option><option value="iris.5.glance">IRIS 5 Glance</option></select></label>
+      <label>Avatar <select id="setAvatar"><option value="v2-subject-2">Subject 2</option><option value="v2-subject-1">Subject 1</option><option value="v2-subject-3">Subject 3</option></select></label>
+    </fieldset>
+    <fieldset>
+      <legend>Display</legend>
+      <label class="switch"><input type="checkbox" id="setLarge"> Large text</label>
+      <label class="switch"><input type="checkbox" id="setContrast"> High contrast</label>
+    </fieldset>
+    <div class="row end"><button value="close" class="primary">Done</button></div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<footer class="foot small muted">DeskSign is a prototype for the IRIS 5 Hackathon. Machine translation can be wrong: for medical, legal or emergency situations, book a qualified interpreter.</footer>
+</body>
+</html>
