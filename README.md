@@ -104,7 +104,7 @@ Everything in this repository: the live desk, the read-back check, the phrase pa
 
 ## AI disclosure
 
-Built by Mick Paja (solo) with AI coding assistance (Claude) for code, copy and the video script. All API calls, results and screenshots in this README and the video are real outputs of the Sign-Speak API.
+Created by AI (Claude, by Anthropic) at Mick Paja's direction: Claude wrote the code, copy and the video script; Mick Paja directed and submitted it (solo entry). All API calls, results and screenshots in this README and the video are real outputs of the Sign-Speak API.
 
 ## License
 
